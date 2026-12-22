@@ -5,6 +5,17 @@ All notable changes to Tessera will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Remaining CallDNS names removed from code, Docker, Kubernetes and the
+  iOS, Flutter and Web SDKs; environment variables renamed `CALLDNS_*` →
+  `TESSERA_*`, and caller/callee terminology renamed to sender/recipient.
+- Packaging moved from Poetry to a standard `[project]` table (hatchling) with
+  a `uv.lock`; docs now use `uv` commands.
+- README rewritten around install and quick start; research material moved to
+  `research.md`. Experiment scripts write to a local `results/` directory.
+
 ## [0.2.0] - 2026-06-27
 
 ### Changed (pivot away from telecom)
@@ -81,5 +92,6 @@ zero-knowledge caller-verification system for telecom. Initial pieces:
 - Flask REST + WS service.
 - 100 unit tests.
 
+[Unreleased]: https://github.com/sarkar-dipankar/tessera/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/Skelf-Research/tessera/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Skelf-Research/tessera/releases/tag/v0.1.0
