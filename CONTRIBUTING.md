@@ -10,6 +10,7 @@ Thank you for your interest in contributing to Tessera! This document provides g
 - [Making Changes](#making-changes)
 - [Testing](#testing)
 - [Submitting Changes](#submitting-changes)
+- [Releasing](#releasing)
 - [Security](#security)
 
 ## Code of Conduct
@@ -146,16 +147,21 @@ Brief description of changes
 - [ ] CHANGELOG.md updated
 ```
 
+## Releasing
+
+1. Update `CHANGELOG.md`: move the `[Unreleased]` entries under a new `## [X.Y.Z] - YYYY-MM-DD` heading.
+2. Tag the release commit `vX.Y.Z` and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+3. The Release workflow publishes a GitHub Release with that changelog section as its notes. It fails if the section is missing.
+
 ## Security
 
 ### Security Issues
 
 **DO NOT** open public issues for security vulnerabilities. Instead:
 
-1. Email security issues to: security@dipankar.name
-2. Include "Tessera Security" in the subject line
-3. Provide detailed information about the vulnerability
-4. Allow reasonable time for response before disclosure
+1. Report them privately through GitHub: [Report a vulnerability](https://github.com/sarkar-dipankar/tessera/security/advisories/new) (see [SECURITY.md](SECURITY.md))
+2. Provide detailed information about the vulnerability
+3. Allow reasonable time for response before disclosure
 
 ### Security Guidelines
 
