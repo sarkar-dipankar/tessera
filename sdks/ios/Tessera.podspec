@@ -10,7 +10,7 @@ Pod::Spec.new do |spec|
 
   spec.homepage     = "https://github.com/dipankar/tessera"
   spec.license      = { :type => "MIT", :file => "LICENSE" }
-  spec.author       = { "Dipankar Sarkar" => "me@dipankar.name" }
+  spec.author       = { "Dipankar Sarkar" => "25072+dipankar@users.noreply.github.com" }
 
   spec.platform     = :ios, "13.0"
   spec.swift_version = "5.0"

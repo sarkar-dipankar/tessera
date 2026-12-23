@@ -12,7 +12,7 @@ This package provides:
 
 __version__ = "0.1.0"
 __author__ = "Dipankar Sarkar"
-__email__ = "me@dipankar.name"
+__email__ = "25072+dipankar@users.noreply.github.com"
 __license__ = "MIT"
 
 # Import main components for easy access
