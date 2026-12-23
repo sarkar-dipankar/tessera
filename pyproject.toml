@@ -2,7 +2,7 @@
 name = "tessera"
 version = "0.2.0"
 description = "Open-source privacy protocol for authenticated, metadata-private messaging: Schnorr zero-knowledge proofs with per-recipient key blinding, encrypted bucketed broadcast, and differentially-private cover traffic."
-authors = [{ name = "Dipankar Sarkar", email = "me@dipankar.name" }]
+authors = [{ name = "Dipankar Sarkar", email = "25072+dipankar@users.noreply.github.com" }]
 license = "MIT"
 readme = "README.md"
 homepage = "https://github.com/Skelf-Research/tessera"
