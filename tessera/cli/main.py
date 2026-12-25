@@ -5,7 +5,9 @@ Single entry point with multiple modes: node, proof, identity, service.
 
 import argparse
 import asyncio
+import getpass
 import json
+import os
 import sys
 import time
 import base64
@@ -16,6 +18,28 @@ from typing import List
 from ..sdk import Sender, Verifier
 from ..sdk.identity_manager import IdentityManager
 from ..sdk.commitment_manager import CommitmentManager
+
+DEFAULT_NODE_HOST = "127.0.0.1"
+MQTT_PASSWORD_ENV = "TESSERA_MQTT_PASSWORD"
+
+
+def resolve_mqtt_password(args, environ=None, prompt=None, stdin_isatty=None):
+    """Return the MQTT password: TESSERA_MQTT_PASSWORD, then --mqtt-pass
+    (deprecated, with a warning), then an interactive prompt when a username
+    is set and a terminal is available."""
+    environ = os.environ if environ is None else environ
+    prompt = getpass.getpass if prompt is None else prompt
+    isatty = sys.stdin.isatty if stdin_isatty is None else stdin_isatty
+    if getattr(args, "mqtt_pass", None):
+        print(
+            "Warning: --mqtt-pass exposes the password in the process list and shell "
+            f"history; set {MQTT_PASSWORD_ENV} instead.",
+            file=sys.stderr,
+        )
+    password = environ.get(MQTT_PASSWORD_ENV) or getattr(args, "mqtt_pass", None)
+    if not password and getattr(args, "mqtt_user", None) and isatty():
+        password = prompt("MQTT password: ") or None
+    return password
 
 
 def main():
@@ -63,7 +87,12 @@ Examples:
     )
     start_parser.add_argument("--id", "-i", required=True, help="Node ID")
     start_parser.add_argument("--port", "-p", type=int, default=8100, help="Port")
-    start_parser.add_argument("--host", default="0.0.0.0", help="Host")
+    start_parser.add_argument(
+        "--host",
+        default=os.environ.get("TESSERA_HOST", DEFAULT_NODE_HOST),
+        help=f"Interface to bind to (default: {DEFAULT_NODE_HOST}, or $TESSERA_HOST; "
+        "use 0.0.0.0 to accept connections from other machines)",
+    )
     start_parser.add_argument("--data-dir", "-d", help="Data directory")
     start_parser.add_argument(
         "--peer", action="append", default=[], help="Peer (format: id@host:port)"
@@ -87,7 +116,11 @@ Examples:
         "--mqtt-port", type=int, default=1883, help="MQTT broker port"
     )
     start_parser.add_argument("--mqtt-user", help="MQTT username")
-    start_parser.add_argument("--mqtt-pass", help="MQTT password")
+    start_parser.add_argument(
+        "--mqtt-pass",
+        help=f"MQTT password (deprecated: prefer ${MQTT_PASSWORD_ENV}; "
+        "prompted for if --mqtt-user is set and neither is given)",
+    )
     start_parser.add_argument("--cert", help="TLS certificate file")
     start_parser.add_argument("--key", help="TLS key file")
     start_parser.add_argument("--ca", help="CA certificate for mTLS")
@@ -281,7 +314,10 @@ async def node_start(args):
 
         if args.mqtt_host:
             await push_service.start_mqtt(
-                args.mqtt_host, args.mqtt_port, args.mqtt_user, args.mqtt_pass
+                args.mqtt_host,
+                args.mqtt_port,
+                args.mqtt_user,
+                resolve_mqtt_password(args),
             )
             print(f"  MQTT: {args.mqtt_host}:{args.mqtt_port}")
 
