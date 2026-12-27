@@ -40,7 +40,7 @@ Built to handle **millions of customers and calls** with server-side pagination,
 
 ```bash
 cd ui
-npm install
+npm ci
 ```
 
 ### Development
