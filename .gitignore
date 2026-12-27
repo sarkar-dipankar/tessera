@@ -82,3 +82,5 @@ poetry.lock
 *.temp
 temp/
 tmp/
+# Node.js dependencies
+node_modules/

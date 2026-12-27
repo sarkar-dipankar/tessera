@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Stopped tracking `ui/node_modules`; run `npm ci` in `ui/` instead (#9).
+
 ### Changed
 - Remaining CallDNS names removed from code, Docker, Kubernetes and the
   iOS, Flutter and Web SDKs; environment variables renamed `CALLDNS_*` →
