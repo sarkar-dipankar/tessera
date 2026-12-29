@@ -1,0 +1,11 @@
+name: tessera_flutter_example
+publish_to: none
+environment:
+  sdk: '>=2.17.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  tessera_flutter:
+    path: ../../flutter
+flutter:
+  uses-material-design: true

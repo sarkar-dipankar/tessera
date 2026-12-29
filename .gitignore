@@ -82,3 +82,9 @@ poetry.lock
 *.temp
 temp/
 tmp/
+# Keep Flutter sources visible despite the Python lib/ rule.
+!sdks/flutter/lib/
+!sdks/examples/flutter/lib/
+sdks/**/.dart_tool/
+sdks/**/.flutter-plugins-dependencies
+sdks/**/pubspec.lock
