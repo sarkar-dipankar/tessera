@@ -1,7 +1,7 @@
 # Tessera Node Dockerfile
 # Multi-stage build for minimal image size
 
-FROM python:3.11-slim as builder
+FROM python:3.15-slim as builder
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ RUN poetry config virtualenvs.create false \
     && poetry install --no-interaction --no-ansi --only main
 
 # Final stage
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 # Create non-root user
 RUN useradd -m -u 1000 tessera
