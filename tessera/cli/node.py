@@ -61,7 +61,10 @@ Examples:
         "--port", "-p", type=int, default=8100, help="Port to listen on (default: 8100)"
     )
     start_parser.add_argument(
-        "--host", default="0.0.0.0", help="Host to bind to (default: 0.0.0.0)"
+        "--host",
+        default=os.environ.get("TESSERA_HOST", "127.0.0.1"),
+        help="Host to bind to (default: 127.0.0.1, or $TESSERA_HOST; "
+        "use 0.0.0.0 to accept connections from other machines)",
     )
     start_parser.add_argument(
         "--data-dir", "-d", help="Data directory (default: ./tessera_data/<node_id>)"

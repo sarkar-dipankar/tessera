@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- `tessera node start` (and `python -m tessera.cli.node start`) now bind to
+  `127.0.0.1` by default. Pass `--host 0.0.0.0` or set `TESSERA_HOST` to accept
+  connections from other machines (the Docker, Compose and Kubernetes configs
+  already pass `--host 0.0.0.0`).
+- The MQTT password can be given with `TESSERA_MQTT_PASSWORD`, and is prompted
+  for when `--mqtt-user` is set without one. `--mqtt-pass` still works but
+  prints a deprecation warning.
+
 ### Changed
 - Remaining CallDNS names removed from code, Docker, Kubernetes and the
   iOS, Flutter and Web SDKs; environment variables renamed `CALLDNS_*` →
